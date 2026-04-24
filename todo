@@ -12,11 +12,11 @@ Evite alterar as listas pessoais, qualquer tarefa que possa ser feita por mais d
 [ x ] Tabela "tb_arquivos" criada e adicionada ao dump
 [   ] Testar CRUD de cada Controller
     [ x ] Aluno
-    [   ] Evento
-    [   ] Horarios
-    [   ] Notas
-    [   ] Presenca
-    [   ] Professor
+    [ x ] Evento
+    [ x ] Horarios
+    [ x ] Notas
+    [ x ] Presenca
+    [ x ] Professor
     [ x ] Usuario
 -------------------------------------------------------------------------------------------------
 

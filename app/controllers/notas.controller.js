@@ -40,3 +40,36 @@ exports.findNota = async (req, res) => {
     });
   }
 };
+
+exports.findAll = async (req, res) => {
+  try {
+    const notas = await Notas.findAll();
+    res.send(notas);
+  } catch (err) {
+    res.status(500).send({ message: err.message || "Erro ao listar notas." });
+  }
+};
+
+exports.updateNota = async (req, res) => {
+  try {
+    const nota = await Notas.findByPk(req.params.id);
+    if (!nota) return res.status(404).send({ erro: "Nota não encontrada." });
+
+    await Notas.update(req.body, { where: { id_nota: req.params.id } });
+    res.status(200).send(await Notas.findByPk(req.params.id));
+  } catch (err) {
+    res.status(500).send({ erro: err.message || "Erro ao atualizar nota." });
+  }
+};
+
+exports.deleteNota = async (req, res) => {
+  try {
+    const nota = await Notas.findByPk(req.params.id);
+    if (!nota) return res.status(404).send({ erro: "Nota não encontrada." });
+
+    await Notas.destroy({ where: { id_nota: req.params.id } });
+    res.status(200).send({ message: "Nota deletada." });
+  } catch (err) {
+    res.status(500).send({ erro: err.message || "Erro ao deletar nota." });
+  }
+};

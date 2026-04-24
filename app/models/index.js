@@ -27,5 +27,7 @@ db.notas = require("./notas.model.js")(sequelize, Sequelize);
 db.eventos = require("./evento.model.js")(sequelize, Sequelize);
 db.presencas = require("./presenca.model.js")(sequelize, Sequelize);
 db.arquivo = require("./arquivos.model.js")(sequelize, Sequelize.DataTypes);
+db.professores = require("./professor.model.js")(sequelize, Sequelize);
+db.horarios = require("./horarios.model.js")(sequelize, Sequelize);
 
 module.exports = db;
