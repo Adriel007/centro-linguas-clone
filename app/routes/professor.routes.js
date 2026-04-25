@@ -1,11 +1,19 @@
 module.exports = app => {
     const professorController = require("../controllers/professor.controller.js");
-    const upload = require("../middleware/multer");
+    const upload = require("../middleware/multer"); // ou professorController.uploadMiddleware dependendo da lógica
     let router = require("express").Router();
 
-    //rotas
-    router.get('/:id/relatorio', professorController.getRelatorio); //relatorio semestral de um aluno 
-    router.get('/:id/arquivos', professorController.getArquivos); //arquivos disponiveis para o professor
-    router.post('/:id/:userType/:fileType/arquivos', upload.single('file'), professorController.uploadArquivo); //faz o upload de um arquivo novo para o sistema
+    // Rotas CRUD
+    router.post("/", professorController.createProfessor);
+    router.get("/", professorController.findAll);
+    router.get("/:id", professorController.findById);
+    router.put("/:id", professorController.updateProfessor);
+    router.delete("/:id", professorController.deleteProfessor);
+
+    // Rotas Arquivos
+    router.get('/:id/relatorio', professorController.getRelatorio); 
+    router.get('/:id/arquivos', professorController.getArquivos); 
+    router.post('/:id/:userType/:fileType/arquivos', professorController.uploadMiddleware, professorController.uploadArquivo); 
+
     app.use("/api/professores", router);
 };

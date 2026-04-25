@@ -72,6 +72,7 @@ require("./app/routes/notas.routes")(app);
 require("./app/routes/evento.routes")(app);
 require("./app/routes/presenca.routes")(app);
 require("./app/routes/professor.routes")(app);
+require("./app/routes/horarios.routes")(app);
 
 // Configuração da porta
 const PORT = process.env.PORT || 3333;

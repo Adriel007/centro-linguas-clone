@@ -1,10 +1,13 @@
-const notas = require("../controllers/notas.controller");
+const notasController = require("../controllers/notas.controller");
 
 module.exports = (app) => {
   let router = require("express").Router();
 
-  router.post("/:id/notas", notas.createNota);
-  router.get("/:id/notas", notas.findNota);
+    router.post("/", notasController.createNota);
+    router.get("/", notasController.findAll);
+    router.get("/:id", notasController.findNota);
+    router.put("/:id", notasController.updateNota);
+    router.delete("/:id", notasController.deleteNota);
 
-  app.use("/api/alunos", router);
+    app.use("/api/notas", router);
 };

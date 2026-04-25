@@ -72,11 +72,24 @@ exports.updatePresenca = async (req, res) => {
 
     const updatedPresenca = await Presenca.findByPk(presencaId);
 
-    res.status(200).send(upda);
+    res.status(200).send(updatedPresenca);
   } catch (err) {
     console.error(err);
     res.status(500).send({
       erro: err.message || "Erro ao atualizar presença.",
     });
+  }
+};
+
+exports.deletePresenca = async (req, res) => {
+  try {
+    const presencaId = req.params.id;
+    const presenca = await Presenca.findByPk(presencaId);
+    if (!presenca) return res.status(404).send({ erro: "Presença não encontrada." });
+
+    await Presenca.destroy({ where: { id_presenca: presencaId } });
+    res.status(200).send({ message: "Presença deletada com sucesso." });
+  } catch (err) {
+    res.status(500).send({ erro: err.message || "Erro ao deletar presença." });
   }
 };
